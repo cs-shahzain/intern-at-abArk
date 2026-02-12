@@ -11,26 +11,34 @@ export default async function BlogPosts() {
   const posts=await res.json();
 
   return(
-    <div className="max-w-xl mx-auto mt-8">
-      <h1 className="text-2xl font-bold mb-4 text-gray-800">Posts</h1>
-      <ul className="divide-y divide-gray-300">
-        {posts.map((p: post) => (
-          <li
-            key={p.id}
-            className="py-2 px-4 hover:bg-gray-100 rounded transition-colors"
-          >
-            <span className="font-semibold text-gray-700">{p.id}.</span>{" "}
-            <span className="text-gray-800">{p.title}</span>
-             <span className="text-gray-800">{p.body}</span>
-            <Link
-              href={`/blog/${p.id}`}
-              className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
-            >
-              Read More
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <div className="max-w-2xl mx-auto mt-10 px-4">
+  <h1 className="text-3xl font-bold mb-6 text-gray-800 text-center">
+    Blog Posts
+  </h1>
+
+  <ul className="space-y-4">
+    {posts.map((p: post) => (
+      <li
+        key={p.id}
+        className="bg-white shadow-md rounded-xl p-4 hover:shadow-lg transition"
+      >
+        <h2 className="text-lg font-semibold text-gray-800 mb-1">
+          {p.id}. {p.title}
+        </h2>
+
+        <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+          {p.body}
+        </p>
+
+        <Link
+          href={`/blog/${p.id}`}
+          className="inline-block text-sm bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+        >
+          Read More →
+        </Link>
+      </li>
+    ))}
+  </ul>
+</div>
   );
 }

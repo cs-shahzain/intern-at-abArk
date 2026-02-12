@@ -31,9 +31,12 @@ export default async function Post({ params }: Props) {
    
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-         <Link href="/blog">
-        <button>← Back to Blog Posts</button>
-      </Link>
+         <Link
+          href="/blog"
+          className="inline-block bg-blue-600 text-white px-6 py-2 rounded-lg shadow hover:bg-blue-700 transition duration-300"
+        >
+          Go to Blogs
+        </Link>
       {/* Post */}
       <article className="mb-8 p-6 bg-white rounded-lg shadow-md">
         <h1 className="text-3xl font-bold mb-4 text-gray-800">{post.title}</h1>
