@@ -18,7 +18,6 @@ type ActionState = {
 
 
 export async function submitFormData(prevState: ActionState, formData: FormData) : Promise<ActionState> {
-    console.log('before data i am running ')
     const data = {
         name: formData.get("name"),
         email: formData.get("email"),
@@ -26,7 +25,6 @@ export async function submitFormData(prevState: ActionState, formData: FormData)
     }
 
     const parsedData = contactFormSchema.safeParse(data)
-    console.log("Parsed Data before checking:", parsedData.data)
 
 
     if(!parsedData.success){
